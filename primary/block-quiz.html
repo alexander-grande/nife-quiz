@@ -4,14 +4,14 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="description" content="End-of-block multiple-choice quiz for a T-6B Primary syllabus block, covering every graded item.">
-<meta property="og:title" content="Block Quiz | MIF Master">
+<meta property="og:title" content="Practice Quiz | MIF Master">
 <meta property="og:description" content="End-of-block multiple-choice quiz for a T-6B Primary syllabus block, covering every graded item.">
 <meta property="og:type" content="website">
 <meta property="og:image" content="https://mifmaster.com/og-image.png">
 <link rel="canonical" href="https://mifmaster.com/primary/block-quiz.html">
 <meta property="og:site_name" content="MIF Master">
 <meta name="twitter:card" content="summary_large_image">
-<title>Block Quiz | MIF Master</title>
+<title>Practice Quiz | MIF Master</title>
 <link rel="icon" type="image/png" href="../favicon.png">
 <link rel="apple-touch-icon" href="../apple-touch-icon.png">
 <link rel="stylesheet" href="../style.css?v=r27">
@@ -43,7 +43,7 @@
   <a href="syllabus.html" class="back-link">&larr; Syllabus</a>
   <header class="page-head">
     <div class="eyebrow" id="bq-eyebrow">Primary &middot; JPPT Syllabus</div>
-    <h1 id="bq-title">Block Quiz</h1>
+    <h1 id="bq-title">Practice Quiz</h1>
     <div class="sub"><span id="bq-count"></span> multiple-choice questions covering every graded item in the block MIF, from the grading standards to each EP. Written from the same checked sources as the event pages; each answer explains why and cites the page.</div>
   </header>
 
@@ -141,7 +141,7 @@
 
 </main>
 
-<script src="block-tests.js?v=r1"></script>
+<script src="block-tests.js?v=r2"></script>
 <script>
 const PAGE_TEST = Math.max(0, TESTS.findIndex(t => t.block === (new URLSearchParams(location.search).get("b") || "").toUpperCase()));
 const BQ = TESTS[PAGE_TEST];
@@ -161,7 +161,7 @@ const UNIT = {
 };
 document.title = BQ.name + " | MIF Master";
 document.getElementById("bq-title").textContent = BQ.name;
-document.getElementById("bq-eyebrow").textContent = "Primary · " + BQ.block + " · end of block";
+document.getElementById("bq-eyebrow").textContent = "Primary · " + BQ.block + " · study tool, not a syllabus event";
 document.getElementById("bq-count").textContent = BQ.questions.length;
 document.getElementById("bq-part").insertAdjacentHTML("beforeend", Object.entries(BQ.parts).map(([n, name]) => {
   const c = BQ.questions.filter(q => (q.ref.match(/Part (\d+)/) || [])[1] == n).length;

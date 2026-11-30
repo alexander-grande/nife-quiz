@@ -195,8 +195,8 @@
         <li><b>N</b> No separate CTS entry in the JPPT; these EPs are graded under Emergency Procedures (CTS 2).</li>
         <li>Tap any item for what it covers and how it&rsquo;s graded.</li>
       </ul>
+      ${blk.quiz ? `<div class="study-line"><span class="study-h">Study tools</span><a class="study-link" href="block-quiz.html?b=${esc(ev.block)}"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>Practice quiz <span>multiple choice on every item below</span></a></div>` : ""}
     </div>
-    ${blk.quiz ? `<a class="ev-quiz" href="block-quiz.html?b=${esc(ev.block)}"><span><b>${esc(ev.block)} block quiz</b>Multiple choice on every graded item below</span><span aria-hidden="true">&rarr;</span></a>` : ""}
     <div class="mif-head"><span>CTS</span><span>Item</span><span>MIF</span><span></span></div>
     <div class="mif">${blk.mif.map(m => mifRow(m, isHot(m))).join("")}</div>
   </section>

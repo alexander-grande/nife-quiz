@@ -10,7 +10,7 @@
 const TESTS = [
 {
   block: "FAM21",
-  name: "FAM21 Block Quiz",
+  name: "FAM21 Practice Quiz",
   desc: "Every graded item in FAM21 (FAM2101–2105)",
   parts: { 1: "Grading & standards", 2: "Ground ops & starts", 3: "Takeoff, engine & airstarts", 4: "Systems", 5: "Fire, landing & ejection" },
   questions: [

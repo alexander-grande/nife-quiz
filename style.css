@@ -1110,7 +1110,10 @@ details[open] > summary .dd-chev { transform: rotate(-135deg); margin-top: 3px; 
 .nc-count { color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
 @media (max-width: 600px) { .nc-q { font-size: var(--fs-md); } .nc-face { min-height: 200px; padding: var(--sp-4); } }
 @media (prefers-reduced-motion: reduce) { .nc-inner { transition: none; } }
-.ev-quiz { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--gold-line); background: var(--gold-soft); border-radius: var(--r-md); text-decoration: none; color: var(--text-2); font-size: var(--fs-sm); transition: transform .15s, border-color .15s; }
-.ev-quiz b { display: block; color: var(--gold-text); font-size: var(--fs-base); }
-.ev-quiz:hover { border-color: var(--accent); transform: translateX(3px); }
-.syl-quiz { border-style: dashed; border-color: var(--gold-line); }
+/* study tools: plain links, kept visually apart from syllabus events */
+.study-line { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px var(--sp-3); margin-top: var(--sp-3); padding-top: var(--sp-3); border-top: 1px dashed var(--border); font-size: var(--fs-sm); }
+.ev-mif-intro .study-line { margin: 0 0 var(--sp-4); }
+.study-h { font-size: var(--fs-xs); text-transform: uppercase; letter-spacing: .08em; color: var(--text-3); }
+.study-link { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; text-decoration: none; color: var(--accent); }
+.study-link span { font-weight: 400; color: var(--text-3); }
+.study-link:hover { text-decoration: underline; }
