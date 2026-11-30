@@ -132,6 +132,12 @@
       <p class="ev-fine">Optional items are time permitting. Run them from the PCL (N-2 to N-16), with challenge&ndash;action&ndash;response wording from the Hollywood Script.</p>
     </div>` : "";
 
+  const CARDS = typeof SYL_CARDS !== "undefined" ? SYL_CARDS : {};
+  const decks = [
+    { name: code, cards: CARDS[code] || [] },
+    { name: "Essentials", cards: CARDS[ev.block] || [] },
+  ].filter(d => d.cards.length);
+
   root.innerHTML = `
   <header class="page-head ev-head">
     <div class="eyebrow">${esc(ev.block)} &middot; ${esc(blk.title)} &middot; ${esc(blk.media)}</div>
@@ -201,10 +207,74 @@
     <ul class="ev-plain">${blk.notes.map(p => `<li>${esc(p)}</li>`).join("")}</ul>
   </section>
 
+  ${decks.length ? `<section class="ev-card nc" id="notecards">
+    <h2 class="ev-h">Notecards <span class="ev-h-s">tap the card to flip</span></h2>
+    <div class="nc-tabs" role="tablist">${decks.map((d, i) => `<button type="button" role="tab" class="nc-tab" data-deck="${i}" aria-selected="${i === 0}">${esc(d.name)} <span>${d.cards.length}</span></button>`).join("")}</div>
+    <div class="nc-card" id="nc-card" role="button" tabindex="0" aria-label="Flip card">
+      <div class="nc-inner" id="nc-inner">
+        <div class="nc-face nc-front"><div class="nc-cat" id="nc-cat"></div><div class="nc-q" id="nc-q"></div><div class="nc-hint">Tap to flip</div></div>
+        <div class="nc-face nc-back"><div class="nc-a" id="nc-a"></div><div class="nc-src" id="nc-src"></div></div>
+      </div>
+    </div>
+    <div class="nc-controls">
+      <button class="btn small" type="button" id="nc-prev" aria-label="Previous card">&larr;</button>
+      <span class="nc-count" id="nc-count"></span>
+      <button class="btn small" type="button" id="nc-next" aria-label="Next card">&rarr;</button>
+      <button class="btn small" type="button" id="nc-shuffle">Shuffle</button>
+    </div>
+    <p class="ev-fine">Space or Enter flips, arrow keys move; on a phone, swipe. The ${esc(code)} deck covers only this event&rsquo;s discuss items and SSR; Essentials covers grading and scheduling for the whole ${esc(ev.block)} block.</p>
+  </section>` : ""}
+
   <nav class="ev-pager">
     ${prev ? `<a class="ev-pg" href="?e=${prev}"><span>&larr; Previous</span><b>${prev}</b></a>` : `<a class="ev-pg" href="syllabus.html"><span>&larr; Back to</span><b>Syllabus</b></a>`}
     ${next ? `<a class="ev-pg nx" href="?e=${next}"><span>Next &rarr;</span><b>${next}</b></a>` : `<a class="ev-pg nx" href="syllabus.html"><span>Next block &rarr;</span><b>Syllabus</b></a>`}
   </nav>
 
   <p class="note">Source: CNATRAINST 1542.166E (24 Apr 2026), Chapters IV and IX; memory-item steps from the T-6B EP &amp; Op Limits Key; write-ups summarize the NFM, PCL and FTI. Check the R&amp;I binder &mdash; Read &amp; Initial notices may supersede any of this.</p>`;
+
+  // ---------- notecards ----------
+  if (decks.length) {
+    const $ = id => document.getElementById(id);
+    let deck = 0, order = [], pos = 0;
+    const cur = () => decks[deck].cards[order[pos]];
+    const flip = to => $("nc-inner").classList.toggle("flipped", to);
+    function show() {
+      const c = cur();
+      flip(false);
+      $("nc-cat").textContent = c.c;
+      $("nc-q").textContent = c.q;
+      $("nc-a").textContent = c.a;
+      $("nc-src").textContent = c.s;
+      $("nc-count").textContent = `${pos + 1} / ${order.length}`;
+    }
+    function load(i, shuffle) {
+      deck = i;
+      order = decks[i].cards.map((_, k) => k);
+      if (shuffle) for (let k = order.length - 1; k > 0; k--) { const j = Math.floor(Math.random() * (k + 1)); [order[k], order[j]] = [order[j], order[k]]; }
+      pos = 0; show();
+    }
+    const move = d => { pos = (pos + d + order.length) % order.length; show(); };
+    $("nc-card").addEventListener("click", () => flip(!$("nc-inner").classList.contains("flipped")));
+    $("nc-card").addEventListener("keydown", e => { if (e.key === " " || e.key === "Enter") { e.preventDefault(); $("nc-card").click(); } });
+    $("nc-prev").addEventListener("click", () => move(-1));
+    $("nc-next").addEventListener("click", () => move(1));
+    $("nc-shuffle").addEventListener("click", () => load(deck, true));
+    document.querySelectorAll(".nc-tab").forEach(t => t.addEventListener("click", () => {
+      document.querySelectorAll(".nc-tab").forEach(x => x.setAttribute("aria-selected", x === t));
+      load(+t.dataset.deck, false);
+    }));
+    document.addEventListener("keydown", e => {
+      if (!$("notecards").contains(document.activeElement)) return;
+      if (e.key === "ArrowRight") move(1); else if (e.key === "ArrowLeft") move(-1);
+    });
+    // swipe left/right on the card
+    let x0 = null;
+    $("nc-card").addEventListener("touchstart", e => { x0 = e.touches[0].clientX; }, { passive: true });
+    $("nc-card").addEventListener("touchend", e => {
+      if (x0 === null) return;
+      const dx = e.changedTouches[0].clientX - x0; x0 = null;
+      if (Math.abs(dx) > 50) { e.preventDefault(); move(dx < 0 ? 1 : -1); }
+    });
+    load(0, false);
+  }
 })();

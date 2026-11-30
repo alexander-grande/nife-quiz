@@ -1,0 +1,132 @@
+// ============================================================
+// PRIMARY — notecards for the syllabus event pages.
+// Written from the checked write-ups in syllabus-topics.js (NFM, PCL,
+// FTI) and the JPPT; every card carries its source. Local TW-5/VT-6
+// documents are referenced, not reproduced.
+//   SYL_CARDS[event code or block] → [{ c: category, q, a, s: source }]
+// ============================================================
+const SYL_CARDS = {
+  // ---------- block essentials ----------
+  FAM21: [
+    { c: "Grading", q: "What must you meet by FAM2105, the end-of-block event?", a: "MIF on every critical (+) item, and on every optional item you attempted.", s: "JPPT glossary 13 (p. xviii)" },
+    { c: "Grading", q: "What does a + after a MIF number mean?", a: "Critical item: required, and it must reach the MIF level in this block.", s: "JPPT glossary 8" },
+    { c: "Grading", q: "“Standard” performance equates to which grade?", a: "Good (G/4).", s: "JPPT p. IX-1" },
+    { c: "Grading", q: "How are EPs graded (CTS 2)?", a: "Analyze the situation correctly, recite/perform the critical action steps from memory, use the checklist when conditions permit, and finish in a timely manner.", s: "JPPT p. IX-2" },
+    { c: "Grading", q: "What can earn a Ready Room UNSAT?", a: "Inadequate knowledge of flight procedures, systems, discuss items or EPs, or deficient preflight planning.", s: "JPPT glossary 29 (p. xx)" },
+    { c: "Grading", q: "What is an SSR?", a: "A one-time, ungraded demonstration item. Recommended for a certain event, but it can be done any time in the block.", s: "JPPT glossary 30 (p. xx)" },
+    { c: "Scheduling", q: "How long is a FAM21 sim period?", a: "Brief 0.5 hr, UTD 1.3 hr (block average), debrief 0.5 hr.", s: "JPPT p. IV-5, p. xv" },
+    { c: "Scheduling", q: "How many of FAM2101–2103 can be scheduled in one day?", a: "One per day.", s: "JPPT p. IV-5" },
+    { c: "Scheduling", q: "Minimum time between debriefing a sim and briefing another dual or sim event?", a: "One hour.", s: "JPPT p. I-8" },
+    { c: "Preparation", q: "What do you bring and practice on FAM2101–2103?", a: "All required flight gear. Practice strapping in.", s: "JPPT p. IV-5" },
+    { c: "Preparation", q: "In FAM21, when is an EP that ends in a PEL or forced landing complete?", a: "When you verbalize “PEL – Execute” or “Forced Landing – Execute.” Executing them starts in the FAM33 sims.", s: "JPPT p. IV-5" },
+    { c: "Preparation", q: "What does the JPPT expect you to arrive knowing for every event?", a: "The event’s discuss items and SSRs, plus procedural knowledge of every item in the block.", s: "JPPT p. I-6" },
+  ],
+
+  // ---------- FAM2101 ----------
+  FAM2101: [
+    { c: "Checklists", q: "What are the three parts of running a checklist item?", a: "Challenge: read the item aloud.\nAction: touch or check the control and set it.\nResponse: say the setting out loud.", s: "FTI §401; NFM 2-3" },
+    { c: "Checklists", q: "Which four normal checklists are done from memory?", a: "Lineup Check, After Takeoff, Operations Check, Before Landing.", s: "FTI §401; Hollywood p. 4" },
+    { c: "Checklists", q: "Which memorized checklist do you NOT announce starting and completing?", a: "After Takeoff.", s: "Hollywood p. 4" },
+    { c: "CRM", q: "What does (BOTH) on a checklist step mean?", a: "An essential item checked in both cockpits if occupied. Wait for the rear-cockpit response before moving on.", s: "NFM 2-3" },
+    { c: "CRM", q: "How is control of the aircraft transferred? With the ICS failed?", a: "A positive three-way verbal exchange over the ICS.\nICS failed: the pilot taking control shakes the stick; the pilot giving it up raises both hands.", s: "NFM Sec VIII; FTI §109" },
+    { c: "CRM", q: "What is “sandbag syndrome”?", a: "Riding along and assuming the other pilot has it covered. Assertiveness is a CRM skill — speak up if a step is skipped.", s: "FTI §109" },
+    { c: "Ground signals", q: "Plane captain signal for an engine fire?", a: "A horizontal figure-eight with one hand.", s: "NFM Fig 8-4-1" },
+    { c: "Ground signals", q: "Signals for cut engine and emergency stop?", a: "Cut engine: hand drawn across the throat.\nEmergency stop: arms crossed over the head, fists clenched.", s: "NFM Fig 8-4-1" },
+    { c: "Ground signals", q: "Signals for pull chocks and stop?", a: "Pull chocks: fists sweep apart, thumbs out.\nStop: arms raised, fists clenched.", s: "NFM Fig 8-4-1" },
+    { c: "Safety", q: "Before leaning into the cockpit, what do you confirm?", a: "Seat pin and CFS pin installed, rear ISS in SOLO.", s: "FTI §404; NFM 2-4" },
+    { c: "Safety", q: "Why does the rear ISS go to SOLO on the ground?", a: "In BOTH, pulling one unpinned handle fires both seats — even if the other seat is pinned.", s: "NFM 1-54" },
+    { c: "Safety", q: "Can you use the CFS pin to safe the ejection seat?", a: "No. The seat pin and CFS pin are not interchangeable.", s: "NFM 1-54, 1-55" },
+    { c: "Blindfold check", q: "Emergency firewall shutoff handle: where, and what does it do?", a: "Front cockpit left console, aft end. Lift the guard, pull up 2 to 2.5 in. Shuts off fuel, hydraulic fluid and bleed air at the firewall.", s: "NFM 1-10 (Fig 1-5), 1-21" },
+    { c: "Blindfold check", q: "CFS handle: where, and how is it activated?", a: "Left console aft of the PCL, both cockpits. Pin out, rotate 90° counterclockwise, pull up (20 to 40 lb). Fractures only your own cockpit’s transparency.", s: "NFM 1-48" },
+    { c: "Blindfold check", q: "Emergency gear handle: where, and what does it do?", a: "Lower left instrument panel, front cockpit only. Accumulator pressure extends the gear with no electrical power; the gear can’t be retracted afterward.", s: "NFM 1-31 to 1-33" },
+    { c: "Blindfold check", q: "PROP SYS circuit breaker: where, and why pull it?", a: "Battery bus CB panel, front cockpit left console. It powers the feather dump solenoid; pulling it removes an errant feather signal.", s: "NFM 1-28, 3-19" },
+    { c: "Blindfold check", q: "Bus tie switch: where; NORM vs OPEN?", a: "Front cockpit right console. NORM ties the battery and generator buses; OPEN isolates them (BUS TIE caution).", s: "NFM 1-28" },
+    { c: "Blindfold check", q: "PMU switch: where; what does OFF do?", a: "Front cockpit right console. OFF puts the engine in manual mode. NORM–OFF–NORM resets the PMU.", s: "NFM 1-14, 1-17" },
+    { c: "Blindfold check", q: "Flap selector positions?", a: "UP, TO (23°), LDG (50°).", s: "NFM 1-31 to 1-33" },
+    { c: "Blindfold check", q: "Pressurization control switch positions?", a: "NORM / DUMP / RAM/DUMP (guarded), front cockpit right console. DUMP vents cockpit pressure, but bleed inflow continues.", s: "NFM 1-44" },
+  ],
+
+  // ---------- FAM2102 ----------
+  FAM2102: [
+    { c: "Starts", q: "Manual abort criteria during a start?", a: "Hot: ITT likely > 1000 °C, or 871–1000 °C for > 5 s.\nHung: N1 stops rising.\nNo start: no ITT rise within 10 s of fuel flow.\nRed BATT BUS.\nPCL moves or ST READY goes out.", s: "NFM 3-4; PCL EE-3" },
+    { c: "Starts", q: "PMU auto-abort ITT limits?", a: "Above 940 °C for 2 s, 870 °C for 4 s, or 840 °C for 19 s.", s: "NFM 1-18" },
+    { c: "Starts", q: "Other PMU auto-abort triggers?", a: "N1 acceleration less than 50% of normal, or no light-off within 10 s of selecting AUTO/RESET.", s: "NFM 1-18" },
+    { c: "Starts", q: "No start: when does your 10-second clock start vs the PMU’s?", a: "Yours: when fuel flow shows.\nThe PMU’s: when AUTO/RESET is selected.", s: "NFM 1-18, 3-4" },
+    { c: "Starts", q: "Abort method by PCL position?", a: "Started with PCL in OFF: AUTO/RESET.\nOut of OFF, short of the IDLE gate: either.\nPast the IDLE gate: PCL OFF only.", s: "NFM 3-4" },
+    { c: "Starts", q: "After an aborted start with fuel in the engine?", a: "Motoring Run: STARTER MANUAL for 20 s, then back to NORM by hand.", s: "NFM 3-4; PCL EE-3" },
+    { c: "Starts", q: "Starter duty cycle?", a: "Four 20-second cycles. Cool-downs: 30 s, 2 min, 5 min, then 30 min.", s: "NFM 5-7" },
+    { c: "Starts", q: "Why abort if ST READY goes out during the start?", a: "The PMU’s automatic start protection is gone — it won’t stop a hot or hung start.", s: "NFM 1-19, 3-4" },
+    { c: "Starts", q: "Battery start minimum voltage? Minimum to connect external power?", a: "Battery start: 23.5 V.\nDon’t connect external power below 22.0 V.", s: "NFM 2-14, 5-2" },
+    { c: "Starts", q: "Normal start: when do the starter and igniters drop off; where does N1 settle?", a: "Approximately 50% N1; idle 60–61% N1.", s: "NFM 1-17 to 1-19" },
+    { c: "Fire", q: "Fire warning on the ground — what do you do?", a: "Emergency Engine Shutdown on the Ground, then Emergency Ground Egress if needed.", s: "NFM 3-4" },
+    { c: "Fire", q: "Indications of an engine fire besides the FIRE light?", a: "Visible smoke or flames, high ITT, fluctuating or high fuel flow, or a report from the ground crew, tower or another aircrew.", s: "NFM 3-4" },
+    { c: "Shutdown", q: "PCL is in cutoff on the ground. Can you relight by moving it back to IDLE?", a: "Never — it can seriously damage the engine.", s: "NFM 1-17" },
+    { c: "Egress", q: "Why do ISS SOLO and the seat pins come first in ground egress?", a: "So one handle can’t fire both seats, and climbing out can’t set off a seat.", s: "NFM 3-5" },
+    { c: "Egress", q: "When do you use the CFS for ground egress?", a: "Only if the canopy won’t open or you must go out the right side. Mask on and visor down first; each handle shatters only its own transparency.", s: "NFM 3-5; PCL EG-23" },
+    { c: "Ejection CRM", q: "The three ISS modes?", a: "BOTH: either handle ejects both seats, rear first, 0.37 s apart.\nSOLO: only the seat pulled.\nCMD FWD: front ejects both; rear ejects only itself.", s: "NFM 1-54, 1-55" },
+    { c: "Ejection CRM", q: "Why never fly in SOLO with the rear cockpit occupied?", a: "Risk of an unsequenced ejection — front seat first — injuring the rear occupant.", s: "NFM 1-54" },
+  ],
+
+  // ---------- FAM2103 ----------
+  FAM2103: [
+    { c: "Takeoff", q: "When do you abort a takeoff?", a: "Loss of directional control, or any emergency affecting safety of flight before Max Abort Speed.", s: "NFM 3-5" },
+    { c: "Takeoff", q: "What do you check at 60 KIAS on the takeoff roll?", a: "Torque at or above the computed minimum power. If not, abort.", s: "FTI §505" },
+    { c: "Takeoff", q: "How do you brake on an abort?", a: "One smooth application, increasing as speed drops; very careful above 80 KIAS. No anti-skid — release and reapply if directional problems start.", s: "NFM 3-5" },
+    { c: "Takeoff", q: "Aircraft about to depart the prepared surface?", a: "Emergency Engine Shutdown on the Ground. Consider ejecting for high speed or a possible rollover (FTI example: above 45 kt in a 45° crab).", s: "NFM 3-7; FTI §702" },
+    { c: "Engine failure", q: "Engine failure immediately after takeoff — the decision?", a: "Enough runway straight ahead: land on it. Not enough: consider immediate ejection.", s: "NFM 3-7" },
+    { c: "Engine failure", q: "Primary indications of an engine failure in flight?", a: "Loss of power and airspeed; N1, torque and ITT decay fast (N1 to 0% in about 5 s). GEN, FUEL PX, OIL PX warnings, then OBOGS FAIL.", s: "NFM 3-7, 3-8" },
+    { c: "Engine failure", q: "Zoom technique above 150 KIAS?", a: "2 G to a 20° climb, lead the glide speed by about 20 KIAS, push over at 0 to +0.5 G. Below 150 KIAS, decelerate level.", s: "NFM 3-8" },
+    { c: "Engine failure", q: "Why does the PCL have to come fully OFF?", a: "The prop won’t feather until it does, and the glide is poor until it feathers.", s: "NFM 3-8" },
+    { c: "Airstarts", q: "Which airstart, when?", a: "Immediate (memory): low, need thrust now.\nPMU NORM: the primary method, PMU FAIL not lit.\nPMU OFF: only with PMU FAIL lit.", s: "NFM 3-14 to 3-16" },
+    { c: "Airstarts", q: "Airstart envelope?", a: "125–200 KIAS, sea level to 15,000 ft.\n135–200 KIAS, 15,001 to 20,000 ft.", s: "NFM 3-14" },
+    { c: "Airstarts", q: "When is an airstart not warranted?", a: "Fire, mechanical failure, oil system malfunction, chip light or FOD. Not recommended below 2000 ft AGL.", s: "NFM 3-14; FTI §706" },
+    { c: "Airstarts", q: "Airstart: no N1 rise within 5 s of the starter?", a: "Suspect mechanical failure: PCL OFF, firewall handle, forced landing or eject.", s: "NFM 3-17" },
+    { c: "Airstarts", q: "When does the PCL go to IDLE, and when above IDLE?", a: "IDLE above 13% N1. Nothing above IDLE until N1 stabilizes near 67%. No ITT rise within 10 s of fuel flow → PCL OFF.", s: "NFM 3-17" },
+    { c: "Airstarts", q: "Altitude cost and timing of an airstart?", a: "About 1200 ft lost per attempt at 125 KIAS. Useful power about 40 s after starter engagement.", s: "NFM 3-14" },
+    { c: "Power loss", q: "Uncommanded prop feather — the signature?", a: "NP drops fast, torque runs high, the prop gets louder, thrust drops — while N1 stays healthy.", s: "NFM 3-19" },
+    { c: "Power loss", q: "When do you pull PROP SYS?", a: "Only if NP is stable below 40% (no rise for 3 s at constant airspeed and torque). The prop unfeathers in 15–20 s.", s: "NFM 3-19" },
+    { c: "Power loss", q: "Power check at 125 KIAS clean?", a: "If 4–6% torque gives more than 1500 ft/min, add torque (up to 131%) for about 1350–1500 ft/min. Can’t beat 1500 ft/min → PCL OFF.", s: "NFM 3-19" },
+    { c: "Power loss", q: "Caution about turning the PMU OFF?", a: "With ITT at or above 820 °C, it can exceed ITT limits.", s: "NFM 3-18" },
+  ],
+
+  // ---------- FAM2104 ----------
+  FAM2104: [
+    { c: "Engine", q: "What does the red CHIP warning mean?", a: "Possible metal in the oil — treat it as an impending engine failure. Minimum power to reach the ELP, leave the PCL alone, fly a PEL.", s: "NFM 3-23; PCL EE-17" },
+    { c: "Engine", q: "Chip or oil problem: boost pump and ignition ON in the PEL?", a: "No — it could relight a damaged engine. If the engine fails, no airstart.", s: "NFM 3-23, 3-51" },
+    { c: "Oil", q: "Red OIL PX thresholds?", a: "40 psi or below above IDLE; 15 psi or below at IDLE; or 15–40 psi at IDLE for 5 s or more.", s: "NFM 1-14" },
+    { c: "Oil", q: "Normal oil pressure and in-flight oil temperature?", a: "90 to 120 psi (below 90 at flight idle or above is a malfunction). Oil temp 10 to 105 °C in flight.", s: "NFM 3-23, 5-7" },
+    { c: "Fuel", q: "What does FUEL PX mean?", a: "Feed pressure below 10 psi and the boost pump didn’t engage automatically. PEL, then boost pump ON.", s: "NFM 1-24, 3-30" },
+    { c: "Fuel", q: "FUEL PX stays on after the boost pump is ON?", a: "The high-pressure pump is suction feeding — limited to 10 hours.", s: "NFM 3-30" },
+    { c: "Hydraulics", q: "Normal hydraulic pressure, and what the gear/flaps/speed brake/NWS need?", a: "3000±120 psi. They need more than 1800 psi.", s: "NFM 1-29" },
+    { c: "Hydraulics", q: "What does EHYD PX LO mean?", a: "Accumulator at or below 2400 ±150 psi — treat emergency gear/flap extension as inoperative.", s: "NFM 3-31" },
+    { c: "Gear", q: "Emergency gear extension: airspeed and handle pull?", a: "150 KIAS or below. About .75 in of pull at more than 80 lb. Gear and flaps can’t retract afterward.", s: "NFM 3-52.1; PCL EA-11" },
+    { c: "OBOGS", q: "Is OBOGS FAIL a memory item?", a: "No (PCL ED-3). If it doesn’t clear, it leads into OBOGS Failure / Overtemp / Physiological Symptoms, which is.", s: "PCL ED-3, ED-5" },
+    { c: "OBOGS", q: "Green ring (emergency oxygen)?", a: "About 10 minutes of oxygen; can’t be shut off; up to 40 lb of pull. Required above 10,000 ft cockpit altitude.", s: "NFM 3-35, 3-36" },
+    { c: "Trim", q: "Runaway trim: first action, and what airspeed eases the forces?", a: "Hold the trim interrupt button. 110 to 150 KIAS reduces forces (except at full nose-down trim — then as fast as practical).", s: "NFM 3-37; PCL EG-9" },
+    { c: "PEL", q: "PEL key altitudes?", a: "High key 2500–3000 ft AGL (recommended). Low key 1500 ft AGL. Base key 600–800 ft AGL.", s: "NFM 3-46 to 3-51" },
+    { c: "PEL", q: "PEL airspeeds?", a: "Intercept at 120 KIAS minimum; 120 KIAS minimum until final, 110 KIAS minimum on final.", s: "NFM 3-47" },
+    { c: "PEL", q: "Low on energy during a PEL — fix it how?", a: "Add power; don’t delay configuration. Flaps TO no sooner than low key, LDG only when landing is assured.", s: "NFM 3-47; FTI §704" },
+    { c: "PEL", q: "When is a PEL complete in FAM21?", a: "When you say “PEL – Execute.”", s: "JPPT p. IV-5" },
+    { c: "BFI", q: "What powers the BFI if the battery bus fails, and for how long?", a: "The AUX BAT, for about 30 minutes.", s: "NFM 1-28, 1-64" },
+  ],
+
+  // ---------- FAM2105 ----------
+  FAM2105: [
+    { c: "Fire", q: "What makes a fire “confirmed”?", a: "FIRE light plus any of: smoke, flames, engine vibration, unusual sounds, high ITT, or fluctuating oil pressure, oil temp or hydraulic pressure.", s: "NFM 3-21" },
+    { c: "Fire", q: "FIRE light with no secondary indications?", a: "Unconfirmed — never shut down the engine. Fly a PEL and keep looking.", s: "NFM 3-21" },
+    { c: "Fire", q: "Confirmed fire: after PCL OFF and the firewall handle?", a: "Fire out: Forced Landing. Still burning or landing impractical: eject.", s: "NFM 3-21; PCL EE-11" },
+    { c: "Smoke", q: "Smoke or fumes: why the OBOGS check first, then a descent?", a: "Pressurized oxygen keeps fumes out of the mask. Below 10,000 ft MSL you can depressurize. Then BLEED AIR INFLOW OFF to remove an ECS source.", s: "NFM 3-21, 3-22; PCL ED-19" },
+    { c: "Smoke", q: "Electrical fire persists — and what still works on the AUX BAT?", a: "BAT and GEN off. The AUX BAT runs the BFI, FIRE 1 and VHF for about 30 minutes. OBOGS dies once the main battery is depleted.", s: "NFM 3-22" },
+    { c: "Forced landing", q: "Forced landing glide speeds and range?", a: "Clean about 125 KIAS, about 2 NM per 1000 ft. Gear down about 105 KIAS, about 1.6 NM.", s: "FTI §703" },
+    { c: "Forced landing", q: "PEL vs forced landing — how do you fix low energy in each?", a: "PEL: add power.\nForced landing: delay gear/flaps or shortcut the pattern.", s: "NFM 3-46, 3-47" },
+    { c: "Forced landing", q: "When do you eject instead of a forced landing?", a: "No suitable landing area in reach, or you can’t hold 120 KIAS minimum until final and 110 KIAS minimum on final.", s: "NFM 3-46, 3-47" },
+    { c: "Forced landing", q: "When is a forced landing complete in FAM21?", a: "When you say “Forced Landing – Execute.”", s: "JPPT p. IV-5" },
+    { c: "Ejection", q: "Recommended ejection minimums?", a: "6000 ft AGL uncontrolled; 2000 ft AGL controlled. If the aircraft isn’t controllable, eject at any altitude.", s: "NFM 3-39 to 3-43" },
+    { c: "Ejection", q: "Recommended airspeed for a controlled ejection?", a: "125 to 180 KIAS, and avoid a sink rate.", s: "NFM 3-43" },
+    { c: "Ejection", q: "Seat capability?", a: "Zero/zero, and sink rates up to 10,000 ft/min.", s: "NFM 3-39 to 3-44" },
+    { c: "Ejection", q: "Ejection sequence times?", a: "1.06 s (front) and 0.69 s (rear). In BOTH, the rear seat goes first, 0.37 s apart.", s: "NFM 1-54, 3-40" },
+    { c: "Ejection", q: "Time-critical “EJECT, EJECT, EJECT” — who does what?", a: "First EJECT: get into position. Third: both pull. If the other pilot doesn’t pull, pull it yourself.", s: "FTI §702" },
+    { c: "Ejection", q: "Immediate ejection call?", a: "No time to talk: either pilot pulls while saying EJECT.", s: "FTI §702" },
+    { c: "Ejection", q: "Ejecting over terrain above 8000 ft MSL?", a: "Use the MOR handle.", s: "NFM 3-39 to 3-44" },
+  ],
+};
