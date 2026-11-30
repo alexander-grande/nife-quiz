@@ -2,7 +2,7 @@
 // Strategy: precache everything at install; serve cache-first with
 // background revalidation, so the site works fully offline and still
 // picks up new content on the next online visit.
-const CACHE = "nife-915d0bec46";
+const CACHE = "nife-af40e0a183";
 const PRECACHE = [
   "./",
   "./academics.html",
@@ -101,6 +101,7 @@ const PRECACHE = [
   "./primary/sheet.html",
   "./primary/syllabus-data.js",
   "./primary/syllabus-refs.js",
+  "./primary/syllabus-topics.js",
   "./primary/syllabus.html",
   "./primary/syllabus.js",
   "./quiz.js",
