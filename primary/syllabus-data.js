@@ -170,6 +170,7 @@ const SYL_BLOCKS = {
       "To achieve desired EPs training objectives, EPs that result in executing a PEL or Forced Landing shall be considered complete when “PEL-Execute” or “Forced Landing-Execute” is verbalized by SNA as their execution is not introduced until FAM3300 Simulator event blocks.",
     ],
     eob: "FAM2105",
+    quiz: true,   // block-quiz.html?b=FAM21
     // Block MIF (p. IV-7 – IV-8). r = CTS ref (number, or "N"); g = MIF; c = critical (+)
     mif: [
       { r: 1, i: "General Knowledge/Procedures", g: 3, c: true },
@@ -253,7 +254,7 @@ const SYL_EVENTS = {
     block: "FAM21", focus: "Engine failures, airstarts and power loss",
     eps: [
       { ph: "takeoff", t: "Abort takeoff", ep: "abort" },
-      { ph: "takeoff", t: "Aircraft departs prepared surface", ep: "emer-shutdown-ground" },
+      { ph: "takeoff", t: "Aircraft departs prepared surface", ep: "emer-shutdown-ground", m: "Emergency Engine Shutdown on the Ground" },
       { ph: "air", t: "Engine failure immediately after takeoff", ep: "eng-fail-after-takeoff" },
       { ph: "air", t: "Engine failure during flight", ep: "eng-fail-flight" },
       { ph: "air", t: "Immediate air-start", ep: "immediate-airstart" },
@@ -268,7 +269,7 @@ const SYL_EVENTS = {
     eps: [
       { ph: "air", t: "Chip detector warning", ep: "chip-detector" },
       { ph: "air", t: "Oil system malfunction or low oil pressure", ep: "low-oil-pressure" },
-      { ph: "air", t: "Low fuel pressure", ep: "low-fuel-pressure" },
+      { ph: "air", t: "Low fuel pressure", ep: "low-fuel-pressure", m: "Fuel System Failures" },
       { ph: "air", t: "Hydraulic system malfunctions (hydraulic pump failure)", m: "Hydraulic System Failures" },
       { ph: "air", t: "Landing gear emergency extension", m: "Landing Gear Emergency Extension" },
       { ph: "air", t: "OBOGS fail message", ep: "obogs-failure" },

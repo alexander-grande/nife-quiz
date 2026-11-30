@@ -27,7 +27,7 @@
       events = `<div class="syl-d-events">${blk.events.map((e, i) => {
         const ev = SYL_EVENTS[e];
         return `<a class="syl-ev" href="event.html?e=${e}"><span class="syl-ev-code">${e}</span><span class="syl-ev-t">${esc(ev ? ev.focus : "")}</span>${e === blk.eob ? '<span class="syl-eob">EOB</span>' : ""}<span class="syl-ev-go" aria-hidden="true">&rarr;</span></a>`;
-      }).join("")}</div>`;
+      }).join("")}${blk.quiz ? `<a class="syl-ev syl-quiz" href="block-quiz.html?b=${n.b}"><span class="syl-ev-code">Quiz</span><span class="syl-ev-t">${n.b} block quiz — every graded item</span><span></span><span class="syl-ev-go" aria-hidden="true">&rarr;</span></a>` : ""}</div>`;
     }
     return `<li class="syl-node k-${n.k}${n.ready ? " is-ready" : ""}">
       <button class="syl-btn" type="button" aria-expanded="false" aria-controls="${id}">

@@ -116,7 +116,9 @@
     }
     return `<details class="mif-dd"><summary>${row}</summary>${body}</details>`;
   }
-  const hotIds = new Set((ev.eps || []).map(e => e.ep).filter(Boolean));
+  // an EP with an explicit MIF item (m) highlights only that row; otherwise
+  // every row run with the same memory item
+  const hotIds = new Set((ev.eps || []).filter(e => !e.m).map(e => e.ep).filter(Boolean));
   const hotMif = new Set((ev.eps || []).map(e => e.m).filter(Boolean));
   const isHot = m => (m.ep && hotIds.has(m.ep)) || hotMif.has(m.i);
 
@@ -194,6 +196,7 @@
         <li>Tap any item for what it covers and how it&rsquo;s graded.</li>
       </ul>
     </div>
+    ${blk.quiz ? `<a class="ev-quiz" href="block-quiz.html?b=${esc(ev.block)}"><span><b>${esc(ev.block)} block quiz</b>Multiple choice on every graded item below</span><span aria-hidden="true">&rarr;</span></a>` : ""}
     <div class="mif-head"><span>CTS</span><span>Item</span><span>MIF</span><span></span></div>
     <div class="mif">${blk.mif.map(m => mifRow(m, isHot(m))).join("")}</div>
   </section>

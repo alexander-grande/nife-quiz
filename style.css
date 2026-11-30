@@ -1110,3 +1110,7 @@ details[open] > summary .dd-chev { transform: rotate(-135deg); margin-top: 3px; 
 .nc-count { color: var(--text-2); font-size: var(--fs-sm); font-variant-numeric: tabular-nums; min-width: 4.5em; text-align: center; }
 @media (max-width: 600px) { .nc-q { font-size: var(--fs-md); } .nc-face { min-height: 200px; padding: var(--sp-4); } }
 @media (prefers-reduced-motion: reduce) { .nc-inner { transition: none; } }
+.ev-quiz { display: flex; align-items: center; justify-content: space-between; gap: var(--sp-3); margin-bottom: var(--sp-4); padding: var(--sp-3) var(--sp-4); border: 1px solid var(--gold-line); background: var(--gold-soft); border-radius: var(--r-md); text-decoration: none; color: var(--text-2); font-size: var(--fs-sm); transition: transform .15s, border-color .15s; }
+.ev-quiz b { display: block; color: var(--gold-text); font-size: var(--fs-base); }
+.ev-quiz:hover { border-color: var(--accent); transform: translateX(3px); }
+.syl-quiz { border-style: dashed; border-color: var(--gold-line); }
