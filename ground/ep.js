@@ -93,4 +93,8 @@ document.addEventListener("keydown", e => {
     if (i < all.length - 1) all[i + 1].focus(); else grade();
   } else if (graded && !$("ep-next").classList.contains("hidden") && e.target.tagName !== "BUTTON") { next(); }
 });
-order = shuffle(EP_LIST.map((_, i) => i)); renderStats(); show();
+order = shuffle(EP_LIST.map((_, i) => i));
+// ?ep=<id> starts the deck on that EP (linked from the syllabus event pages)
+{ const want = new URLSearchParams(location.search).get("ep"), i = EP_LIST.findIndex(ep => ep.id && ep.id === want);
+  if (i >= 0) order = [i, ...order.filter(x => x !== i)]; }
+renderStats(); show();
