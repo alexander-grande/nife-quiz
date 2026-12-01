@@ -51,7 +51,7 @@ Object.assign(SYL_TOPICS, {
       "Assertiveness is a CRM skill. If the IP skips a step or does it wrong, speak up. Sandbag syndrome means riding along and assuming the other pilot has it covered.",
       "The IP is PIC and is responsible for the checklist, but that doesn't remove your responsibility to make sure every step gets done.",
     ],
-    src: "NFM 2-3, 2-4, 3-5, 3-43, 8-2-1 to 8-2-4; FTI §109; Hollywood p.3–5; FWOP App D (D-2)",
+    src: "NFM 2-3, 2-4, 3-5, 3-43, 8-2-1 to 8-2-4; FTI §109; TW-5 Checklist Study Guide, Encl. (1); Hollywood p.3–5; FWOP App D (D-2)",
   },
 
   "memorized-checklists": {
@@ -628,7 +628,7 @@ Object.assign(SYL_TOPICS, {
       "If the aircraft isn't controllable, eject at any speed, altitude or attitude. The seat is zero/zero and handles sink rates to 10,000 ft/min, but decide early anyway.",
       "Recommended minimums: 6000 ft AGL for uncontrolled ejection (OCF) and 2000 ft AGL for controlled ejection.",
       "Immediate: either pilot says EJECT while pulling. A full EJECT x3 call takes longer than the seat sequence (1.06 s front, 0.69 s rear). The #1 seat failure is not pulling.",
-      "Time critical: on the first EJECT, get into position. On the third, both pull. Without ICS, pull first. If the other pilot doesn't pull in time, pull it yourself.",
+      "Time critical: on the first EJECT, get into position. On the third, both pull. Without ICS: three bangs on the canopy, then grab and pull. If the other pilot doesn't pull in time, pull it yourself.",
       "Examples: OCF at low altitude, engine failure right after takeoff, or a runway departure above 45 knots in a 45° crab about to flip.",
       "Pull sharply toward the abdomen with elbows in. Mask on, visor down, skin covered, because CFS shards may be hot. Over terrain above 8000 ft MSL, use the MOR handle.",
     ],
@@ -721,3 +721,63 @@ const SYL_TOPIC_EP = {
   "obogs": "obogs-failure", "pel": "pel", "forced-landing": "forced-landing",
   "fire-in-flight": "fire-in-flight", "smoke-fume": "smoke-fume", "immediate-ejection": "eject",
 };
+
+// ---------- extra brief topics named in the VT-6 sim briefing guides ----------
+Object.assign(SYL_TOPICS, {
+  "checklist-study": {
+    t: "Quad-fold & TW-5 Checklist Study Guide",
+    what: "The quad-fold is the checklist you actually use in the cockpit. The TW-5 Checklist Study Guide adds the challenge–response wording and local calls, and it is for study only. Chair-fly with it until you can run everything from the quad-fold alone.",
+    know: [
+      "The study guide is never used during a graded sim or flight. Its job is to get you to the point where the quad-fold is all you need.",
+      "Challenges match NATOPS wording. You may say the full name for an acronym, such as “Battery” for BAT switch or “Generator” for GEN switch.",
+      "You are expected to memorize the required crew and radio calls for the Contact sims. Anything not in quotes in the guide is a silent check or action.",
+      "Not covered by the guide: Before Exterior Inspection, Exterior Inspection, High IOAT at Start and Before Leaving Aircraft. Run those from the PCL or quad-fold.",
+      "Before Leaving Aircraft is skipped in the sim because of time. Still stow your fittings and cords, take every piece of gear, and do the pins check before you climb out.",
+      "Bring to every Contact event: gloves, kneeboard, NATOPS, PCL, Contact FTI, IFG, quad-fold and your EKB. SNAs also bring harness, G-suit, helmet and mask. Full strap-in is required only in the 2100 block.",
+    ],
+    src: "TW-5 Checklist Study Guide (COMTRAWINGFIVEINST 3710.17D), Encl. (1); FTI §401",
+  },
+
+  "start-notes": {
+    t: "Other Engine-Start Items (NFM Section II)",
+    what: "Beyond the abort criteria in Section III, the normal Engine Start procedure has its own warnings and notes. These are the details the IP will ask about once you know the start EPs.",
+    know: [
+      "Abort the start if anything abnormal happens, if the PCL is moved before N1 reaches 60%, or if ST READY goes out after the starter is set to AUTO/RESET.",
+      "To terminate a start: PCL to OFF, or reselect AUTO/RESET. If the start began with the PCL in OFF, reselecting AUTO/RESET aborts it.",
+      "If the PCL is moved to cutoff after the engine has started and it's spooling down, don't try a relight by moving the PCL back to idle.",
+      "Compressor-instability noises during the start are acceptable as long as the PMU lets the start continue. Aural tones are silent until N1 passes 50%.",
+      "After any aborted start, PMU or manual, run the Motoring Run Procedure in Section III.",
+      "High IOAT at start (above 80 °C): motor the engine with the PMU OFF to cool it before starting. Maximum IOAT for a start is 80 °C.",
+    ],
+    src: "NFM 2-14, 2-17, 3-4",
+  },
+
+  "abort-braking": {
+    t: "Maximum Braking, Abort Speed & Brake Energy",
+    what: "Every takeoff has a speed above which you can't abort and still stop on the remaining runway, and a braking speed above which the brakes can't absorb the energy. You compute both before takeoff from NFM Appendix A, and you need to know how they fit together.",
+    know: [
+      "Maximum Abort Speed: the highest speed at which you can start an abort and stop in the remaining runway. It assumes 3 seconds to decide and select idle and 3 more to get on the brakes. Speed can grow by up to 20 knots in those 6 seconds.",
+      "Maximum Braking Speed (VB): the highest speed you can stop from without exceeding the brakes' design energy absorption (3.96 million ft-lb).",
+      "If Max Abort Speed is higher than VB minus 20 knots, then VB minus 20 knots becomes your abort speed. If the abort speed is above rotation speed, VR becomes the abort speed.",
+      "Charts: Figure A3-2 (brake energy limits / max braking speed) and Figures A3-3 to A3-5 (max abort speed, flaps UP, TO and LDG). Runway condition matters, so a wet runway (RCR 12) gives a lower abort speed than a dry one.",
+      "Maximum braking: one smooth, steady application that increases as you slow. Be very careful above 80 KIAS. There's no anti-skid, so don't brake until the weight is fully on the wheels.",
+      "Stop braking at the first sign of directional-control trouble, then reapply carefully. Most blown tires happen before spin-up or below 40 knots. Heavy pressure below 20 knots can lock the brakes.",
+      "After a max-effort stop with hot brakes, stay out of congested areas and don't set the parking brake.",
+    ],
+    src: "NFM 2-29, A3-2, Figs A3-2 to A3-5; NFM 3-5",
+  },
+
+  "ejection-mindset": {
+    t: "Ejection Mindset & Culture",
+    what: "In peacetime, pilots have died staying with an aircraft to fix a mistake or a malfunction. The FTI's point: when ejection is warranted, don't spend the rest of your life trying to recover. Know which of the three ejection situations you are in, based on how much time you have.",
+    know: [
+      "Immediate: seconds from impact or from a badly hampered ground egress. Say EJECT if you can while you pull. There's no time for the three calls.",
+      "Time critical: the most likely case, and the preferred one. You have a moment to diagnose, point the jet at an unpopulated area, slow to 125–180 KIAS and get into position. First EJECT: position. Third: both pull.",
+      "Controlled (planned): rare. Examples are landing with only the nose gear down, or damage that makes it too fast to land. There's time for the full checklist, coordination with chase, SDO/RDO and ATC, and choosing the area.",
+      "Loss of ICS: an immediate ejection works the same. For time-critical and controlled ejections, three bangs on the canopy, then grab and pull. The other pilot grabs the handle and stands by.",
+      "If the initiator doesn't pull in a reasonable time, the other pilot does. You have no duty to save the aircraft beyond what NATOPS and your training require.",
+      "ORM 3-2-1 (see Forced Landing) sets the altitude gates for continuing an ELP below 2000 ft AGL instead of ejecting.",
+    ],
+    src: "FTI §702–703; NFM 3-43",
+  },
+});

@@ -57,15 +57,16 @@
   const chev = '<span class="dd-chev" aria-hidden="true"></span>';
 
   // ---------- emergencies (cards with the key's steps) ----------
+  const epId = item => "ep-" + (ev.eps || []).indexOf(item);
   function epCard(item) {
     const ep = item.ep && EPS[item.ep];
     const refs = refsFor(item.t);
     const r = REFS.eps && REFS.eps[item.t], note = r && r.note ? `<p class="ev-ep-note">${esc(r.note)}</p>` : "";
     if (!ep) {
-      return `<div class="ev-ep"><div class="ev-ep-top"><span class="ev-ep-t">${esc(item.t)}</span><span class="ev-badge b-check">Checklist EP</span></div>${note}${refs ? `<div class="ev-refs">${refs}</div>` : ""}</div>`;
+      return `<div class="ev-ep" id="${epId(item)}"><div class="ev-ep-top"><span class="ev-ep-t">${esc(item.t)}</span><span class="ev-badge b-check">Checklist EP</span></div>${note}${refs ? `<div class="ev-refs">${refs}</div>` : ""}</div>`;
     }
     const via = ep.title.toUpperCase() !== item.t.toUpperCase() ? `<div class="ev-ep-via">Memory item: ${esc(ep.title)}</div>` : "";
-    return `<details class="ev-ep has-steps">
+    return `<details class="ev-ep has-steps" id="${epId(item)}">
       <summary><div class="ev-ep-top"><span class="ev-ep-t">${esc(item.t)}</span><span class="ev-badge b-cami">Memory item</span></div>${via}</summary>
       ${note}<div class="ev-steps">${epSteps(ep)}</div>
       <div class="ev-ep-foot">${refs}<a class="ev-drill" href="ep-drill.html?ep=${ep.id}">Write it out &rarr;</a></div>
@@ -122,6 +123,65 @@
   const hotMif = new Set((ev.eps || []).map(e => e.m).filter(Boolean));
   const isHot = m => (m.ep && hotIds.has(m.ep)) || hotMif.has(m.i);
 
+  // ---------- how the sim flows ----------
+  const FLOW = typeof SYL_FLOW !== "undefined" ? SYL_FLOW[code] : null;
+  const PLAN = typeof SYL_PLAN !== "undefined" ? SYL_PLAN[ev.block] : null;
+  const CL_STEP = {
+    "Before exterior inspection": "start", "Cockpit": "start", "Engine start (auto)": "start",
+    "Before taxi": "taxi", "Taxi": "taxi", "Overspeed governor check": "taxi", "Before takeoff": "taxi",
+    "Lineup check": "takeoff", "After takeoff": "climb", "Climb (passing 10,000 feet)": "climb", "Operations check": "climb",
+    "Descent": "land", "Before landing": "land", "After landing": "land", "Engine shutdown": "land",
+  };
+  const CL_ORDER = Object.keys(CL_STEP);
+  const CL_MEM = new Set(["Lineup check", "After takeoff", "Operations check", "Before landing"]);
+  function flowHTML() {
+    if (!FLOW) return "";
+    const full = FLOW.cl === "full", cl = ev.checklists || { req: [], opt: [] };
+    const clFor = k => [...cl.req.map(c => ({ c })), ...(cl.opt || []).map(c => ({ c, opt: true }))].filter(x => CL_STEP[x.c] === k).sort((a, b) => CL_ORDER.indexOf(a.c) - CL_ORDER.indexOf(b.c));
+    const chips = list => list.length ? `<ul class="fl-cl">${list.map(x => `<li class="${x.opt ? "opt" : ""}">${esc(x.c)}${CL_MEM.has(x.c) ? '<span class="fl-mem">memory</span>' : ""}${x.opt ? '<span class="fl-opt">optional</span>' : ""}</li>`).join("")}</ul>` : "";
+    const stepOf = e => (FLOW.at && FLOW.at[e.t]) || { ground: "start", takeoff: "takeoff", air: "area" }[e.ph];
+    const epsFor = k => {
+      const list = (ev.eps || []).filter(e => stepOf(e) === k);
+      return list.length ? `<div class="fl-eps">${list.map(e => `<a class="fl-ep" href="#${epId(e)}">${esc(e.t)}</a>`).join("")}</div>` : "";
+    };
+    const steps = [];
+    const add = (k, t, tm, body) => steps.push({ k, t, tm, body });
+    add("brief", "Brief", "0.5 hr", `<p>Go through the ${ev.discuss.length} discuss items with your IP.${FLOW.briefNote ? " " + esc(FLOW.briefNote) : ""}</p>`);
+    add("start", full ? "Strap in and start" : "Strap in and get airborne",
+      "", `<p>${FLOW.strap ? "Full strap-in with all your flight gear. It&rsquo;s required on FAM2101–2103 so you get the practice." : "Full strap-in is not required on this event."}${FLOW.ext ? " Run the Before Exterior Inspection first; it&rsquo;s done on FAM2101 only." : ""}${full
+        ? " Full checklists from Cockpit on. Before the Cockpit checklist: pins check, battery on, cancel Master Warning and Caution, ICS check."
+        : " Run the Simulator Abbreviated Checklist to get airborne quickly, because there are so many EPs to cover."}</p>${chips(clFor("start"))}${epsFor("start")}${ev.ssr && !ev.ssr.items ? `<p class="fl-ssr">SSR: ${esc(ev.ssr.t)}</p>` : ""}`);
+    if (full) add("taxi", "Taxi", "", chips(clFor("taxi")));
+    add("takeoff", `Takeoff${PLAN ? " &middot; " + esc(PLAN.to) : ""}`, "", chips(clFor("takeoff")) + epsFor("takeoff"));
+    if (full) add("climb", `Climb out${PLAN ? " to the " + esc(PLAN.area) : ""}`, "", chips(clFor("climb")));
+    const air = epsFor("area");
+    if (air) add("area", `In the ${PLAN ? esc(PLAN.area) : "area"}`, "", `<p>The IP gives these emergencies${PLAN ? `, staying within ${esc(PLAN.alt)}` : ""}.${FLOW.cl === "abbrev" ? " An EP that ends in a PEL or forced landing is complete when you say &ldquo;PEL &ndash; Execute&rdquo; or &ldquo;Forced Landing &ndash; Execute.&rdquo;" : ""}</p>${air}`);
+    if (full) add("land", "Return and land", "", chips(clFor("land")));
+    add("out", "Leaving the sim", "", `<p>Before Leaving Aircraft isn&rsquo;t run in the sim. Stow your fittings, O2 hose and comm cord, take every piece of gear, and do the pins check before you leave.</p>`);
+    add("debrief", "Debrief", "0.5 hr", "");
+    return `<section class="ev-card ev-flow">
+    <h2 class="ev-h">How the sim flows <span class="ev-h-s">${esc(blk.media)} &middot; ${hx} hr</span></h2>
+    ${PLAN ? `<div class="fl-plan"><span><b>Takeoff</b> ${esc(PLAN.to)}</span><span><b>Area</b> ${esc(PLAN.area)}</span><span><b>Altitude</b> ${esc(PLAN.alt)}</span><span><b>Device</b> ${esc(PLAN.device)}</span></div>` : ""}
+    <ol class="fl">${steps.map(st => `<li class="fl-step fl-${st.k}"><div class="fl-head"><span class="fl-t">${st.t}</span>${st.tm ? `<span class="fl-tm">${st.tm}</span>` : ""}</div>${st.body ? `<div class="fl-body">${st.body}</div>` : ""}</li>`).join("")}</ol>
+    <p class="ev-fine">The plan, strap-in and checklist rules come from the VT-6 sim briefing guide for ${code}; the checklist order is the PCL&rsquo;s, and the four memory checklists are per FTI &sect;401. EPs sit where they happen in flight: the IP picks the order and timing. Sim length is the block average (JPPT p. IV-5); brief and debrief times are p. xv. ${idx < 3 ? "FAM2101–2103 are one per day." : "At least one hour between this debrief and the brief for another dual or sim event (p. I-8)."}</p>
+  </section>`;
+  }
+  const extras = FLOW && FLOW.extras ? FLOW.extras.filter(id => TOPICS[id]) : [];
+  const extraItem = id => `<li><details class="dd"><summary class="dd-sum"><span class="dd-t">${esc(TOPICS[id].t)}</span>${chev}</summary><div class="dd-body">${topicHTML([id])}</div></details></li>`;
+
+  // fallback for events without flow data: the time bar and checklist chips
+  const dayHTML = () => `
+  <section class="ev-card ev-day">
+    <h2 class="ev-h">Your sim period</h2>
+    <div class="ev-day-bar" role="img" aria-label="Brief 0.5 hours, simulator ${hx} hours, debrief 0.5 hours">
+      <span class="seg seg-b" style="flex:0.5"><b>Brief</b> 0.5</span>
+      <span class="seg seg-s" style="flex:${hx}"><b>${esc(blk.media)}</b> ${hx}</span>
+      <span class="seg seg-d" style="flex:0.5"><b>Debrief</b> 0.5</span>
+    </div>
+    <p class="ev-fine">Hours. Sim length is the block&rsquo;s average per event (H/X, p. IV-5); brief and debrief are the scheduled times for a simulator/UTD event (p. xv). ${idx < 3 ? "FAM2101–2103 are scheduled one per day." : "At least one hour between this debrief and the brief for another dual or sim event (p. I-8)."}</p>
+    ${clList}
+  </section>`;
+
   // ---------- page ----------
   const prev = blk.events[idx - 1], next = blk.events[idx + 1];
   const hx = blk.hx;
@@ -137,7 +197,6 @@
   const CARDS = typeof SYL_CARDS !== "undefined" ? SYL_CARDS : {};
   const decks = [
     { name: code, cards: CARDS[code] || [] },
-    { name: "Essentials", cards: CARDS[ev.block] || [] },
   ].filter(d => d.cards.length);
 
   root.innerHTML = `
@@ -151,20 +210,14 @@
     ${blk.events.map((e, i) => `<a href="?e=${e}" class="ev-stop${e === code ? " cur" : ""}${i < idx ? " done" : ""}"${e === code ? ' aria-current="page"' : ""}><span class="ev-stop-dot"></span><span class="ev-stop-c">${e.slice(-2)}</span>${e === blk.eob ? '<span class="ev-stop-eob">EOB</span>' : ""}</a>`).join('<span class="ev-stop-line"></span>')}
   </nav>
 
-  <section class="ev-card ev-day">
-    <h2 class="ev-h">Your sim period</h2>
-    <div class="ev-day-bar" role="img" aria-label="Brief 0.5 hours, simulator ${hx} hours, debrief 0.5 hours">
-      <span class="seg seg-b" style="flex:0.5"><b>Brief</b> 0.5</span>
-      <span class="seg seg-s" style="flex:${hx}"><b>${esc(blk.media)}</b> ${hx}</span>
-      <span class="seg seg-d" style="flex:0.5"><b>Debrief</b> 0.5</span>
-    </div>
-    <p class="ev-fine">Hours. Sim length is the block&rsquo;s average per event (H/X, p. IV-5); brief and debrief are the scheduled times for a simulator/UTD event (p. xv). ${idx < 3 ? "FAM2101–2103 are scheduled one per day." : "At least one hour between this debrief and the brief for another dual or sim event (p. I-8)."}</p>
-    ${clList}
-  </section>
+  ${FLOW ? flowHTML() : dayHTML()}
 
   <section class="ev-card">
     <h2 class="ev-h">Discuss items <span class="ev-h-s">tap one for what you need to know</span></h2>
     <ul class="dd-list">${ev.discuss.map(discussItem).join("")}</ul>
+    ${extras.length || (FLOW && FLOW.videos) ? `<h3 class="ev-h3">Also on the briefing guide</h3>
+    ${extras.length ? `<ul class="dd-list">${extras.map(extraItem).join("")}</ul>` : ""}
+    ${FLOW && FLOW.videos ? `<p class="ev-videos"><b>EICAS videos to review:</b> ${FLOW.videos.map(esc).join(" &middot; ")}</p>` : ""}` : ""}
     <p class="ev-fine">The JPPT expects you to arrive with thorough knowledge of the event&rsquo;s discuss items and SSRs, plus procedural knowledge of every item in the block (p. I-6). Weak knowledge here can earn a Ready Room UNSAT (glossary, p. xx). The write-ups are summaries in our own words, with the source pages to read.</p>
   </section>
 
@@ -211,8 +264,8 @@
   </section>
 
   ${decks.length ? `<section class="ev-card nc" id="notecards">
-    <h2 class="ev-h">Notecards <span class="ev-h-s">tap the card to flip</span></h2>
-    <div class="nc-tabs" role="tablist">${decks.map((d, i) => `<button type="button" role="tab" class="nc-tab" data-deck="${i}" aria-selected="${i === 0}">${esc(d.name)} <span>${d.cards.length}</span></button>`).join("")}</div>
+    <h2 class="ev-h">Notecards <span class="ev-h-s">${decks[0].cards.length} cards &middot; tap to flip</span></h2>
+    ${decks.length > 1 ? `<div class="nc-tabs" role="tablist">${decks.map((d, i) => `<button type="button" role="tab" class="nc-tab" data-deck="${i}" aria-selected="${i === 0}">${esc(d.name)} <span>${d.cards.length}</span></button>`).join("")}</div>` : ""}
     <div class="nc-card" id="nc-card" role="button" tabindex="0" aria-label="Flip card">
       <div class="nc-inner" id="nc-inner">
         <div class="nc-face nc-front"><div class="nc-cat" id="nc-cat"></div><div class="nc-q" id="nc-q"></div><div class="nc-hint">Tap to flip</div></div>
@@ -225,7 +278,7 @@
       <button class="btn small" type="button" id="nc-next" aria-label="Next card">&rarr;</button>
       <button class="btn small" type="button" id="nc-shuffle">Shuffle</button>
     </div>
-    <p class="ev-fine">Space or Enter flips, arrow keys move; on a phone, swipe. The ${esc(code)} deck covers only this event&rsquo;s discuss items and SSR; Essentials covers grading and scheduling for the whole ${esc(ev.block)} block.</p>
+    <p class="ev-fine">Space or Enter flips, arrow keys move; on a phone, swipe. The deck covers this event&rsquo;s discuss items and SSR.</p>
   </section>` : ""}
 
   <nav class="ev-pager">
@@ -235,6 +288,12 @@
 
   <p class="note">Source: CNATRAINST 1542.166E (24 Apr 2026), Chapters IV and IX; memory-item steps from the T-6B EP &amp; Op Limits Key; write-ups summarize the NFM, PCL and FTI. Check the R&amp;I binder &mdash; Read &amp; Initial notices may supersede any of this.</p>`;
 
+  // EP chips in the flow open the matching card
+  document.querySelectorAll(".fl-ep").forEach(a => a.addEventListener("click", () => {
+    const el = document.querySelector(a.getAttribute("href"));
+    if (el && el.tagName === "DETAILS") el.open = true;
+  }));
+
   // ---------- notecards ----------
   if (decks.length) {
     const $ = id => document.getElementById(id);
@@ -242,8 +301,15 @@
     const cur = () => decks[deck].cards[order[pos]];
     const flip = to => $("nc-inner").classList.toggle("flipped", to);
     function show() {
-      const c = cur();
-      flip(false);
+      const c = cur(), inner = $("nc-inner");
+      // Snap back to the front with no animation before swapping text,
+      // so the next card's answer never shows mid-turn.
+      if (inner.classList.contains("flipped")) {
+        inner.style.transition = "none";
+        inner.classList.remove("flipped");
+        void inner.offsetWidth;
+        inner.style.transition = "";
+      }
       $("nc-cat").textContent = c.c;
       $("nc-q").textContent = c.q;
       $("nc-a").textContent = c.a;

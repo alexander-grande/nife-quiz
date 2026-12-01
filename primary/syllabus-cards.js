@@ -3,25 +3,9 @@
 // Written from the checked write-ups in syllabus-topics.js (NFM, PCL,
 // FTI) and the JPPT; every card carries its source. Local TW-5/VT-6
 // documents are referenced, not reproduced.
-//   SYL_CARDS[event code or block] → [{ c: category, q, a, s: source }]
+//   SYL_CARDS[event code] → [{ c: category, q, a, s: source }]
 // ============================================================
 const SYL_CARDS = {
-  // ---------- block essentials ----------
-  FAM21: [
-    { c: "Grading", q: "What must you meet by FAM2105, the end-of-block event?", a: "MIF on every critical (+) item, and on every optional item you attempted.", s: "JPPT glossary 13 (p. xviii)" },
-    { c: "Grading", q: "What does a + after a MIF number mean?", a: "Critical item: required, and it must reach the MIF level in this block.", s: "JPPT glossary 8" },
-    { c: "Grading", q: "“Standard” performance equates to which grade?", a: "Good (G/4).", s: "JPPT p. IX-1" },
-    { c: "Grading", q: "How are EPs graded (CTS 2)?", a: "Analyze the situation correctly, recite/perform the critical action steps from memory, use the checklist when conditions permit, and finish in a timely manner.", s: "JPPT p. IX-2" },
-    { c: "Grading", q: "What can earn a Ready Room UNSAT?", a: "Inadequate knowledge of flight procedures, systems, discuss items or EPs, or deficient preflight planning.", s: "JPPT glossary 29 (p. xx)" },
-    { c: "Grading", q: "What is an SSR?", a: "A one-time, ungraded demonstration item. Recommended for a certain event, but it can be done any time in the block.", s: "JPPT glossary 30 (p. xx)" },
-    { c: "Scheduling", q: "How long is a FAM21 sim period?", a: "Brief 0.5 hr, UTD 1.3 hr (block average), debrief 0.5 hr.", s: "JPPT p. IV-5, p. xv" },
-    { c: "Scheduling", q: "How many of FAM2101–2103 can be scheduled in one day?", a: "One per day.", s: "JPPT p. IV-5" },
-    { c: "Scheduling", q: "Minimum time between debriefing a sim and briefing another dual or sim event?", a: "One hour.", s: "JPPT p. I-8" },
-    { c: "Preparation", q: "What do you bring and practice on FAM2101–2103?", a: "All required flight gear. Practice strapping in.", s: "JPPT p. IV-5" },
-    { c: "Preparation", q: "In FAM21, when is an EP that ends in a PEL or forced landing complete?", a: "When you verbalize “PEL – Execute” or “Forced Landing – Execute.” Executing them starts in the FAM33 sims.", s: "JPPT p. IV-5" },
-    { c: "Preparation", q: "What does the JPPT expect you to arrive knowing for every event?", a: "The event’s discuss items and SSRs, plus procedural knowledge of every item in the block.", s: "JPPT p. I-6" },
-  ],
-
   // ---------- FAM2101 ----------
   FAM2101: [
     { c: "Checklists", q: "What are the three parts of running a checklist item?", a: "Challenge: read the item aloud.\nAction: touch or check the control and set it.\nResponse: say the setting out loud.", s: "FTI §401; NFM 2-3" },

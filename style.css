@@ -1214,3 +1214,34 @@ details[open] > summary .dd-chev { transform: rotate(-135deg); margin-top: 3px; 
 .ph-eplist > summary span { font-weight: 400; color: var(--text-3); margin-left: var(--sp-2); font-size: var(--fs-xs); }
 .ph-eplist a { color: var(--text-2); text-decoration: none; }
 .ph-eplist a:hover { color: var(--accent); text-decoration: underline; }
+
+/* ---------- event page: how the sim flows ---------- */
+.fl-plan { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: var(--sp-4); }
+.fl-plan span { font-size: var(--fs-xs); padding: 4px 10px; border-radius: var(--r-pill); background: var(--bg); border: 1px solid var(--border); color: var(--text-2); }
+.fl-plan b { color: var(--gold-text); font-weight: 600; margin-right: 4px; text-transform: uppercase; letter-spacing: .06em; font-size: 10px; }
+.fl { list-style: none; position: relative; margin: 0; padding: 0; }
+.fl-step { position: relative; padding: 0 0 var(--sp-4) 28px; }
+.fl-step::before { content: ""; position: absolute; left: 6px; top: 14px; bottom: -2px; width: 2px; background: var(--border); }
+.fl-step:last-child { padding-bottom: 0; }
+.fl-step:last-child::before { display: none; }
+.fl-step::after { content: ""; position: absolute; left: 0; top: 4px; width: 14px; height: 14px; border-radius: 50%; background: var(--surface); border: 2px solid var(--blue-text); box-sizing: border-box; }
+.fl-brief::after, .fl-debrief::after { border-color: var(--text-3); }
+.fl-area::after { border-color: var(--red-text); background: var(--red-soft); }
+.fl-head { display: flex; align-items: baseline; gap: var(--sp-2); flex-wrap: wrap; }
+.fl-t { font-weight: 600; font-size: var(--fs-base); }
+.fl-tm { font-family: var(--font-mono); font-size: var(--fs-xs); color: var(--text-3); }
+.fl-body { margin-top: 4px; font-size: var(--fs-sm); color: var(--text-2); line-height: 1.55; }
+.fl-body p { margin: 0 0 6px; }
+.fl-cl { list-style: none; display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0 0; padding: 0; }
+.fl-cl li { display: inline-flex; align-items: center; gap: 6px; font-size: var(--fs-xs); padding: 3px 10px; border: 1px solid var(--border); border-radius: var(--r-pill); background: var(--bg); color: var(--text-2); }
+.fl-cl li.opt { border-style: dashed; color: var(--text-3); }
+.fl-mem, .fl-opt { font-size: 9px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 0 6px; border-radius: var(--r-pill); }
+.fl-mem { background: var(--gold-soft); color: var(--gold-text); }
+.fl-opt { color: var(--text-3); padding: 0; }
+.fl-eps { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+.fl-ep { font-size: var(--fs-xs); font-weight: 600; padding: 3px 10px; border-radius: var(--r-pill); background: var(--red-soft); color: var(--red-text); text-decoration: none; }
+.fl-ep:hover { text-decoration: underline; }
+.fl-ssr { font-size: var(--fs-xs); color: var(--gold-text); font-weight: 600; margin-top: 8px !important; }
+.ev-videos { font-size: var(--fs-sm); color: var(--text-2); margin-top: var(--sp-3); line-height: 1.6; }
+.ev-videos b { color: var(--text); font-weight: 600; }
+.ev-ep[id] { scroll-margin-top: 80px; }
