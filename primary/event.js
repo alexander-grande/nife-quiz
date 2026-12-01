@@ -35,6 +35,26 @@
     return [r.pcl && ref("PCL " + r.pcl), r.nfm && ref("NFM " + r.nfm)].filter(Boolean).join("");
   };
   const stepText = l => l.action ? `${l.item} – ${l.action}` : l.item;
+  // nwc-data.js needs epKeyText (ground/data.js); define it if that file isn't loaded
+  if (typeof window.epKeyText !== "function") window.epKeyText = l => l.type === "step" ? stepText(l) : l.text;
+  const HAS_NWC = typeof T6_NWC !== "undefined" && typeof nwcList === "function";
+  // the key's steps for a graded EP, with its NWCs in a nested dropdown
+  function epKeyHTML(ep) {
+    const d = HAS_NWC ? (T6_NWC[ep.id] || {}) : {};
+    const list = HAS_NWC ? nwcList(ep) : [];
+    let nwc = "", last = null;
+    list.forEach(it => {
+      if (it.after !== last) { nwc += `<div class="nwc-after">${it.after ? "After " + esc(it.after) : "Before the corrective action"}</div>`; last = it.after; }
+      nwc += nwcItemHTML(it);
+    });
+    return `<div class="mif-key">
+      <div class="mif-key-h">Memory item &middot; ${esc(ep.title)}</div>
+      ${d.ind ? `<p class="mif-key-ind"><b>Indications:</b> ${esc(d.ind)}</p>` : ""}
+      ${d.front && d.front.length ? `<ul class="mif-key-front">${d.front.map(f => `<li>${esc(f)}</li>`).join("")}</ul>` : ""}
+      <div class="ev-steps">${epSteps(ep)}</div>
+      ${nwc ? `<details class="mif-nwc"><summary>Notes, warnings &amp; cautions <span class="mif-nwc-n">${esc(nwcTally(ep))}</span>${chev}</summary><div class="mif-nwc-body">${nwc}<p class="mif-nwc-hint">Know the gist; only the starred steps are word for word.</p></div></details>` : ""}
+    </div>`;
+  }
   function epSteps(ep) {
     return ep.lines.map(l => l.type === "step"
       ? `<div class="ev-step${l.sub ? " sub" : ""}"><span class="ev-step-n">${l.sub ? "" : "*"}${l.n}.</span><span>${esc(stepText(l))}</span></div>`
@@ -47,7 +67,9 @@
       <div class="tp">
         ${ids.length > 1 ? `<div class="tp-t">${esc(tp.t)}</div>` : ""}
         ${tp.what ? `<p class="tp-what">${esc(tp.what)}</p>` : ""}
-        ${tp.know && tp.know.length ? `<ul class="tp-know">${tp.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+        ${tp.rec ? `<div class="tp-sub">How to recognize it</div><ul class="tp-know">${tp.rec.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
+        ${tp.do ? `<div class="tp-sub">What to do <span>PROCEDURE${tp.doRef ? " &middot; " + esc(tp.doRef) : ""}</span></div><ol class="tp-do">${tp.do.map(k => `<li>${esc(k)}</li>`).join("")}</ol>` : ""}
+        ${tp.know && tp.know.length ? `${tp.rec || tp.do ? '<div class="tp-sub">Also know</div>' : ""}<ul class="tp-know">${tp.know.map(k => `<li>${esc(k)}</li>`).join("")}</ul>` : ""}
         ${tp.src ? `<div class="tp-src">${esc(tp.src)}</div>` : ""}
       </div>`).join("");
   }
@@ -113,7 +135,7 @@
       const grade = m.r === "N"
         ? `<p class="mif-how">Graded as an emergency procedure: analyze the situation correctly, recite or perform the critical action steps from memory, use the checklist when conditions permit, and finish in a timely manner (CTS 2, p. IX-2).</p>`
         : "";
-      body = `<div class="dd-body">${topicHTML(ids)}${grade}${ep ? `<div class="dd-foot">${drillLink(ep)}</div>` : ""}</div>`;
+      body = `<div class="dd-body">${m.r === "N" ? (ep ? epKeyHTML(ep) : `<p class="mif-nokey">No memory (starred) steps on the T-6B EP key: this one is run from the PCL.</p>`) : ""}${topicHTML(ids)}${grade}${ep ? `<div class="dd-foot">${drillLink(ep)}</div>` : ""}</div>`;
     }
     return `<details class="mif-dd"><summary>${row}</summary>${body}</details>`;
   }

@@ -1245,3 +1245,25 @@ details[open] > summary .dd-chev { transform: rotate(-135deg); margin-top: 3px; 
 .ev-videos { font-size: var(--fs-sm); color: var(--text-2); margin-top: var(--sp-3); line-height: 1.6; }
 .ev-videos b { color: var(--text); font-weight: 600; }
 .ev-ep[id] { scroll-margin-top: 80px; }
+
+/* ---------- event page: EP steps + NWCs inside graded items ---------- */
+.mif-key { background: var(--bg); border: 1px solid var(--border); border-radius: var(--r-md); padding: var(--sp-3); margin-bottom: var(--sp-3); }
+.mif-key-h { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--red-text); margin-bottom: var(--sp-2); }
+.mif-key-ind { font-size: var(--fs-sm); color: var(--text-2); line-height: 1.5; margin: 0 0 var(--sp-2); }
+.mif-key-ind b { color: var(--text); }
+.mif-key-front { font-size: var(--fs-sm); color: var(--text-2); margin: 0 0 var(--sp-2); padding-left: 1.2em; line-height: 1.5; }
+.mif-nwc { margin-top: var(--sp-3); border-top: 1px solid var(--border); padding-top: var(--sp-2); }
+.mif-nwc > summary { list-style: none; cursor: pointer; display: flex; align-items: center; gap: var(--sp-2); font-size: var(--fs-sm); font-weight: 600; padding: 4px 0; }
+.mif-nwc > summary::-webkit-details-marker { display: none; }
+.mif-nwc > summary .dd-chev { margin-left: auto; }
+.mif-nwc-n { font-family: var(--font-mono); font-size: var(--fs-xs); font-weight: 500; color: var(--text-3); }
+.mif-nwc-body .nwc-after { font-size: var(--fs-xs); color: var(--text-3); text-transform: uppercase; letter-spacing: .06em; margin-top: var(--sp-3); }
+.mif-nwc-body .nwc-after:first-child { margin-top: var(--sp-1); }
+.mif-nwc-hint { font-size: var(--fs-xs); color: var(--text-3); margin: var(--sp-3) 0 0; }
+.mif-nokey { font-size: var(--fs-xs); color: var(--text-3); margin: 0 0 var(--sp-3); padding: 6px 10px; border-left: 2px solid var(--border-strong); }
+.tp-sub { font-size: var(--fs-xs); font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--gold-text); margin: var(--sp-3) 0 var(--sp-1); display: flex; flex-wrap: wrap; gap: 4px var(--sp-2); align-items: baseline; }
+.tp-sub span { font-family: var(--font-mono); font-weight: 500; letter-spacing: 0; text-transform: none; color: var(--text-3); }
+.tp-do { margin: 0; padding-left: 1.6em; font-size: var(--fs-sm); line-height: 1.55; color: var(--text); }
+.tp-do li { margin: 3px 0; padding-left: 2px; }
+.tp-do li::marker { color: var(--text-3); font-family: var(--font-mono); font-size: var(--fs-xs); }
+.tp-sub + .tp-know { margin-top: 0; }
