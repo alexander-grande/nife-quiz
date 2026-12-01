@@ -75,7 +75,7 @@
   }
   // the memory item a topic is run with, if any
   const epFor = ids => { for (const id of ids) if (TOPIC_EP[id] && EPS[TOPIC_EP[id]]) return EPS[TOPIC_EP[id]]; return null; };
-  const drillLink = ep => `<a class="ev-drill" href="ep-drill.html?ep=${ep.id}">Write out ${esc(ep.short || ep.title)} &rarr;</a>`;
+  const drillLink = ep => `<a class="ev-drill" href="ep-drill.html?ep=${ep.id}&amp;from=${code}">Write out ${esc(ep.short || ep.title)} &rarr;</a>`;
   const chev = '<span class="dd-chev" aria-hidden="true"></span>';
 
   // ---------- emergencies (cards with the key's steps) ----------
@@ -91,7 +91,7 @@
     return `<details class="ev-ep has-steps" id="${epId(item)}">
       <summary><div class="ev-ep-top"><span class="ev-ep-t">${esc(item.t)}</span><span class="ev-badge b-cami">Memory item</span></div>${via}</summary>
       ${note}<div class="ev-steps">${epSteps(ep)}</div>
-      <div class="ev-ep-foot">${refs}<a class="ev-drill" href="ep-drill.html?ep=${ep.id}">Write it out &rarr;</a></div>
+      <div class="ev-ep-foot">${refs}<a class="ev-drill" href="ep-drill.html?ep=${ep.id}&amp;from=${code}">Write it out &rarr;</a></div>
     </details>`;
   }
   const EP_PH = { ground: "Ground emergencies", takeoff: "On the runway", air: "In-flight emergencies" };
@@ -315,6 +315,30 @@
     const el = document.querySelector(a.getAttribute("href"));
     if (el && el.tagName === "DETAILS") el.open = true;
   }));
+
+  // Going to the EP drill: remember which dropdowns were open and where the
+  // page was scrolled, so coming back puts you right where you left off
+  // (covers browsers that reload the page instead of restoring it).
+  const RET = "ev-return";
+  const allDetails = () => [...document.querySelectorAll("#main details")];
+  document.querySelectorAll(".ev-drill").forEach(a => a.addEventListener("click", () => {
+    try {
+      const open = allDetails().map((d, i) => d.open ? i : -1).filter(i => i >= 0);
+      sessionStorage.setItem(RET, JSON.stringify({ code, open, y: window.scrollY }));
+    } catch (e) {}
+  }));
+  try {
+    const r = JSON.parse(sessionStorage.getItem(RET) || "null");
+    sessionStorage.removeItem(RET);
+    if (r && r.code === code) {
+      const ds = allDetails();
+      r.open.forEach(i => { if (ds[i]) ds[i].open = true; });
+      if ("scrollRestoration" in history) history.scrollRestoration = "manual";
+      requestAnimationFrame(() => window.scrollTo(0, r.y));
+    }
+  } catch (e) {}
+  // Restored from the back/forward cache: already where we left it.
+  window.addEventListener("pageshow", e => { if (e.persisted) try { sessionStorage.removeItem(RET); } catch (x) {} });
 
   // ---------- notecards ----------
   if (decks.length) {

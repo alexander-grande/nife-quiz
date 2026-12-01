@@ -45,7 +45,25 @@
 </nav>
 <main class="wrap" id="main">
 
-  <a href="./" class="back-link">&larr; Primary</a>
+  <a href="./" class="back-link" id="back-link">&larr; Primary</a>
+  <script>
+  // Opened from a syllabus event page: point "back" at that event and,
+  // when it's the page we came from, step back in history so its open
+  // dropdowns and scroll position come back as they were.
+  (function () {
+    var from = (new URLSearchParams(location.search).get("from") || "").toUpperCase();
+    if (!/^[A-Z]{3}\d{4}$/.test(from)) return;
+    var a = document.getElementById("back-link"), url = "event.html?e=" + from;
+    a.href = url; a.innerHTML = "&larr; " + from;
+    a.addEventListener("click", function (e) {
+      var ref = document.referrer;
+      if (ref && ref.indexOf(location.origin) === 0 && ref.indexOf("event.html") > -1 &&
+          new URL(ref).searchParams.get("e") && new URL(ref).searchParams.get("e").toUpperCase() === from) {
+        e.preventDefault(); history.back();
+      }
+    });
+  })();
+  </script>
   <header class="page-head">
     <div class="eyebrow">Primary &middot; T-6B Texan II</div>
     <h1>T-6B EP Drill</h1>
